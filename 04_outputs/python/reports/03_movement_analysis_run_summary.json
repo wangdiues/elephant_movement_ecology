@@ -1,0 +1,91 @@
+{
+  "script_id": "03_movement_analysis",
+  "start_time": "2026-04-21 20:20:46.999484+06:00",
+  "end_time": "2026-04-21 20:21:01.782170+06:00",
+  "duration_seconds": 14.782686,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary_stats": {
+      "total_locations": 39578,
+      "n_individuals": 4,
+      "individual_statistics": [
+        {
+          "id": "GMC_01",
+          "n_locations": 14948,
+          "date_range": {
+            "start": "2024-10-03 13:47:20+06:00",
+            "end": "2026-04-01 19:42:37+06:00"
+          },
+          "tracking_duration_days": 545.246724537037,
+          "mean_step_length_m": 211.22921465375615,
+          "sd_step_length_m": 328.28509379444785,
+          "max_step_length_m": 8192.55458342768,
+          "mean_speed_kmh": 0.2545810487682626,
+          "max_speed_kmh": 8.0472568895879,
+          "mean_turn_angle_rad": 1.152704950376585
+        },
+        {
+          "id": "GMC_02",
+          "n_locations": 10436,
+          "date_range": {
+            "start": "2024-10-07 20:03:02+06:00",
+            "end": "2026-04-01 23:00:10+06:00"
+          },
+          "tracking_duration_days": 541.1230092592592,
+          "mean_step_length_m": 303.9420055146018,
+          "sd_step_length_m": 433.9969894492449,
+          "max_step_length_m": 10977.49033714613,
+          "mean_speed_kmh": 0.25571442798836386,
+          "max_speed_kmh": 7.660567469604411,
+          "mean_turn_angle_rad": 1.0784119363990525
+        },
+        {
+          "id": "GMC_03",
+          "n_locations": 2232,
+          "date_range": {
+            "start": "2024-12-24 08:26:40+06:00",
+            "end": "2025-11-17 11:05:40+06:00"
+          },
+          "tracking_duration_days": 328.11041666666665,
+          "mean_step_length_m": 322.8776225948439,
+          "sd_step_length_m": 823.3521537146032,
+          "max_step_length_m": 19531.32544363019,
+          "mean_speed_kmh": 0.1206656143167799,
+          "max_speed_kmh": 5.324151618709056,
+          "mean_turn_angle_rad": 1.5136410635399822
+        },
+        {
+          "id": "GMC_04",
+          "n_locations": 11962,
+          "date_range": {
+            "start": "2025-01-13 09:53:56+06:00",
+            "end": "2026-04-01 23:10:15+06:00"
+          },
+          "tracking_duration_days": 443.5529976851852,
+          "mean_step_length_m": 186.64357428426527,
+          "sd_step_length_m": 393.02204338911804,
+          "max_step_length_m": 18863.782687895433,
+          "mean_speed_kmh": 0.21939739627409813,
+          "max_speed_kmh": 9.504709496924358,
+          "mean_turn_angle_rad": 1.2407796083207403
+        }
+      ],
+      "behavioral_states": {
+        "counts": {
+          "Foraging": 14780,
+          "Resting": 11328,
+          "Traveling": 13466
+        },
+        "proportions": {
+          "Foraging": 0.3734397897822022,
+          "Resting": 0.28621961695891657,
+          "Traveling": 0.340239527009955
+        }
+      }
+    },
+    "hmm_fitted": true
+  },
+  "errors": []
+}

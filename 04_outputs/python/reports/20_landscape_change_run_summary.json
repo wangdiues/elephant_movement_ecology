@@ -1,0 +1,13 @@
+{
+  "script_id": "20_landscape_change",
+  "start_time": "2026-04-21 20:41:10.528245+06:00",
+  "end_time": "2026-04-21 20:41:56.796821+06:00",
+  "duration_seconds": 46.268576,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "land_cover_comparison"
+  },
+  "errors": []
+}

@@ -1,0 +1,14 @@
+{
+  "script_id": "21_conflict_hotspots",
+  "start_time": "2026-04-21 20:42:00.956610+06:00",
+  "end_time": "2026-04-21 20:42:15.193529+06:00",
+  "duration_seconds": 14.236919,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "conflict_hotspots",
+    "n_hotspots": 57
+  },
+  "errors": []
+}

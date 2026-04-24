@@ -1,0 +1,15 @@
+{
+  "script_id": "15_early_warning_system",
+  "start_time": "2026-04-21 20:31:09.119613+06:00",
+  "end_time": "2026-04-21 20:31:43.794389+06:00",
+  "duration_seconds": 34.674776,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "early_warning_system",
+    "n_alerts": 0,
+    "max_risk_score": 0.6612771278819316
+  },
+  "errors": []
+}

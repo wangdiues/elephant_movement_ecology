@@ -1,0 +1,19 @@
+{
+  "script_id": "11_advanced_conflict_modeling",
+  "start_time": "2026-04-21 20:24:36.476222+06:00",
+  "end_time": "2026-04-21 20:24:44.184905+06:00",
+  "duration_seconds": 7.708683,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "advanced_conflict_modeling",
+    "components": [
+      "hawkes_process_temporal_clustering",
+      "hawkes_process_forecasting",
+      "log_gaussian_cox_process",
+      "spatiotemporal_risk_mapping"
+    ]
+  },
+  "errors": []
+}

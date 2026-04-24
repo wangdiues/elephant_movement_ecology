@@ -1,0 +1,14 @@
+{
+  "script_id": "17_integrated_step_selection",
+  "start_time": "2026-04-21 20:32:46.215635+06:00",
+  "end_time": "2026-04-21 20:40:47.821977+06:00",
+  "duration_seconds": 481.606342,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "integrated_step_selection",
+    "n_states": 3
+  },
+  "errors": []
+}

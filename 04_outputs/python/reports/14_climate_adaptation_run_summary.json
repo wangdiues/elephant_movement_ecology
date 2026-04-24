@@ -1,0 +1,13 @@
+{
+  "script_id": "14_climate_adaptation",
+  "start_time": "2026-04-21 20:31:05.832893+06:00",
+  "end_time": "2026-04-21 20:31:06.784067+06:00",
+  "duration_seconds": 0.951174,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "climate_adaptation"
+  },
+  "errors": []
+}

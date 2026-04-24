@@ -1,0 +1,43 @@
+# Quarto Project Configuration
+# Elephant Movement Ecology — Bhutan
+
+project:
+  title: "Elephant Movement Ecology and Human-Wildlife Conflict Analysis"
+  output-dir: _output
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    fig-width: 7
+    fig-height: 5
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    highlight-style: github
+    df-print: kable
+
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+    number-sections: true
+    fig-width: 7
+    fig-height: 5
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    lof: true
+    lot: true
+
+  docx:
+    reference-doc: null
+
+bibliography: references.bib
+csl: nature.csl
+link-citations: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

@@ -1,0 +1,41 @@
+{
+  "script_id": "01_clean_gps_data",
+  "start_time": "2026-04-21 20:15:40.694197+06:00",
+  "end_time": "2026-04-21 20:15:51.044912+06:00",
+  "duration_seconds": 10.350715,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary_stats": {
+      "n_individuals": 4,
+      "n_records": 39578,
+      "date_range": {
+        "start": "2024-10-03 13:47:20+06:00",
+        "end": "2026-04-01 23:10:15+06:00"
+      },
+      "individuals": [
+        "GMC_01",
+        "GMC_02",
+        "GMC_03",
+        "GMC_04"
+      ],
+      "records_per_individual": {
+        "GMC_01": 14948,
+        "GMC_02": 10436,
+        "GMC_03": 2232,
+        "GMC_04": 11962
+      }
+    },
+    "cleaning_report": {
+      "original_records": 40441,
+      "invalid_coordinates_removed": "859",
+      "out_of_bounds_removed": "4",
+      "hdop_filtered": 0,
+      "speed_violations_removed": 0,
+      "duplicates_removed": 0,
+      "final_records": 39578
+    }
+  },
+  "errors": []
+}

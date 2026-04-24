@@ -1,0 +1,62 @@
+{
+  "script_id": "04_home_range_analysis",
+  "start_time": "2026-04-21 20:21:04.107022+06:00",
+  "end_time": "2026-04-21 20:21:37.906330+06:00",
+  "duration_seconds": 33.799308,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary_stats": {
+      "n_individuals": 4,
+      "mcp_95_mean_km2": 472.7644321196545,
+      "mcp_95_sd_km2": 388.03583309598275,
+      "kde_95_mean_km2": 277.7973945480204,
+      "kde_95_sd_km2": 156.79337338354205,
+      "individual_estimates": [
+        {
+          "id": "GMC_01",
+          "method": "MCP 95%",
+          "area_km2": 1004.106382127015
+        },
+        {
+          "id": "GMC_02",
+          "method": "MCP 95%",
+          "area_km2": 442.29496010540544
+        },
+        {
+          "id": "GMC_03",
+          "method": "MCP 95%",
+          "area_km2": 75.6548364226593
+        },
+        {
+          "id": "GMC_04",
+          "method": "MCP 95%",
+          "area_km2": 369.00154982353826
+        },
+        {
+          "id": "GMC_01",
+          "method": "KDE 95%",
+          "area_km2": 466.89395646035933
+        },
+        {
+          "id": "GMC_02",
+          "method": "KDE 95%",
+          "area_km2": 274.8281759160921
+        },
+        {
+          "id": "GMC_03",
+          "method": "KDE 95%",
+          "area_km2": 83.0861310369071
+        },
+        {
+          "id": "GMC_04",
+          "method": "KDE 95%",
+          "area_km2": 286.3813147787232
+        }
+      ]
+    },
+    "home_ranges_calculated": 8
+  },
+  "errors": []
+}

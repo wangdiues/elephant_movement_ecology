@@ -1,0 +1,14 @@
+{
+  "script_id": "16_first_passage_time",
+  "start_time": "2026-04-21 20:31:46.104581+06:00",
+  "end_time": "2026-04-21 20:32:43.945180+06:00",
+  "duration_seconds": 57.840599,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "first_passage_time",
+    "n_ars_zones": 7
+  },
+  "errors": []
+}

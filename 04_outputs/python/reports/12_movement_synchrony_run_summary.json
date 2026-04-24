@@ -1,0 +1,13 @@
+{
+  "script_id": "12_movement_synchrony",
+  "start_time": "2026-04-21 20:24:46.526327+06:00",
+  "end_time": "2026-04-21 20:30:18.389977+06:00",
+  "duration_seconds": 331.86365,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "movement_synchrony"
+  },
+  "errors": []
+}

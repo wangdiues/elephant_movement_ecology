@@ -1,0 +1,140 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.claude/
+.cursor/
+.qwen/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# R
+*.Rhistory
+*.RData
+*.rds
+*.Rds
+.Rproj.user/
+renv/
+*.Rproj
+.Rprofile
+
+# R run outputs (large, regeneratable; commit manifest only if needed)
+04_outputs/r/runs/
+
+# R Quarto outputs (regeneratable)
+05_reports_quarto/_output/
+
+# Processed data outputs (too large for git)
+02_data/processed_data/*.parquet
+02_data/processed_data/*.gpkg
+02_data/processed_data/*.csv
+
+# Raw research data (sensitive locations / large source files)
+02_data/raw_data/
+
+# Python model outputs
+04_outputs/python/models/*.pkl
+04_outputs/python/models/*.joblib
+04_outputs/python/models/*.gpkg
+04_outputs/python/models/*.tif
+
+# Python pipeline state (checkpoints, manifests)
+04_outputs/python/pipeline_state/
+
+# Python error logs
+04_outputs/python/error_logs/
+
+# Python figures (regeneratable)
+04_outputs/python/figures/
+
+# Python interactive maps (regeneratable)
+04_outputs/python/interactive_maps/
+
+# Python reports (regeneratable; logs + QA pickles)
+04_outputs/python/reports/*.log
+04_outputs/python/reports/*.pkl
+
+# R outputs (regeneratable)
+04_outputs/r/figures/
+04_outputs/r/reports/
+04_outputs/r/error_logs/
+
+# Large raster / vector data files
+*.tif
+*.tiff
+*.tfw
+*.aux.xml
+*.ovr
+*.img
+*.hdf
+*.nc
+*.vrt
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Documentation builds
+docs/_build/
+
+# Downloaded article PDFs should be cited, not committed
+docs/*.pdf
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak

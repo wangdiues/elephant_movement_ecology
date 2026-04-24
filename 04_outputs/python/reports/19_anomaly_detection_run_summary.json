@@ -1,0 +1,14 @@
+{
+  "script_id": "19_anomaly_detection",
+  "start_time": "2026-04-21 20:41:02.420005+06:00",
+  "end_time": "2026-04-21 20:41:07.894864+06:00",
+  "duration_seconds": 5.474859,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "anomaly_detection",
+    "n_anomalies": 3729
+  },
+  "errors": []
+}

@@ -1,0 +1,89 @@
+---
+title: "Supplementary Material — Elephant Movement Ecology, Bhutan"
+author: "Department of Forests and Park Services, Royal Government of Bhutan"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+# S1. GPS Data Quality Control
+
+```{r qc-figures}
+run_dir <- Sys.getenv("RUN_DIR")
+if (!is.null(run_dir) && run_dir != "") {
+  qc_fig <- file.path(run_dir, "03_qc_spatiotemporal", "qc_figures.png")
+  if (file.exists(qc_fig)) {
+    knitr::include_graphics(qc_fig)
+  }
+}
+```
+
+# S2. ctmm Model Diagnostics
+
+```{r ctmm-diagnostics}
+run_dir <- Sys.getenv("RUN_DIR")
+if (!is.null(run_dir) && run_dir != "") {
+  fig_dir <- file.path(run_dir, "08_home_range_ctmm", "figures")
+  if (dir.exists(fig_dir)) {
+    variograms <- list.files(fig_dir, pattern = "variogram.*\\.png$", full.names = TRUE)
+    for (v in variograms) {
+      knitr::include_graphics(v)
+    }
+  }
+}
+```
+
+# S3. Full RSF Coefficient Table
+
+```{r rsf-table}
+run_dir <- Sys.getenv("RUN_DIR")
+if (!is.null(run_dir) && run_dir != "") {
+  rsf_csv <- file.path(run_dir, "07_resource_selection", "rsf_coefficients.csv")
+  if (file.exists(rsf_csv)) {
+    rsf <- read.csv(rsf_csv)
+    knitr::kable(rsf, caption = "Full RSF coefficient table", digits = 3)
+  }
+}
+```
+
+# S4. Full iSSF Coefficient Table
+
+```{r issf-table}
+run_dir <- Sys.getenv("RUN_DIR")
+if (!is.null(run_dir) && run_dir != "") {
+  issf_csv <- file.path(run_dir, "10_step_selection_amt", "issf_coefficients.csv")
+  if (file.exists(issf_csv)) {
+    issf <- read.csv(issf_csv)
+    knitr::kable(issf, caption = "Full iSSF coefficient table", digits = 3)
+  }
+}
+```
+
+# S5. HMM State Proportions
+
+```{r hmm-proportions}
+run_dir <- Sys.getenv("RUN_DIR")
+if (!is.null(run_dir) && run_dir != "") {
+  state_csv <- file.path(run_dir, "05_behavioral_states_hmm", "state_proportions.csv")
+  if (file.exists(state_csv)) {
+    states <- read.csv(state_csv)
+    knitr::kable(states, caption = "HMM state proportions by elephant", digits = 3)
+  }
+}
+```
+
+# S6. Package Versions
+
+```{r package-versions}
+pkg_csv <- "04_outputs/reports/r_package_versions.csv"
+if (file.exists(pkg_csv)) {
+  pkgs <- read.csv(pkg_csv)
+  knitr::kable(pkgs, caption = "R package versions", digits = 3)
+}
+```

@@ -1,0 +1,13 @@
+{
+  "script_id": "18_phenology_analysis",
+  "start_time": "2026-04-21 20:40:50.540520+06:00",
+  "end_time": "2026-04-21 20:40:59.776520+06:00",
+  "duration_seconds": 9.236,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "phenology"
+  },
+  "errors": []
+}

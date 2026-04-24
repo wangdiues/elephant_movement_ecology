@@ -1,0 +1,282 @@
+# =============================================================================
+# config.yml
+# Central configuration for the Bhutan Elephant Movement Ecology R pipeline.
+#
+# USAGE:
+#   source("00_governance/functions_io.R")
+#   config <- load_config("00_governance/config.yml")
+#
+# All paths are relative to project_root and use forward slashes.
+# load_config() / resolve_paths() convert them to absolute paths at runtime.
+#
+# Do NOT commit real run_id values. The run_id field is overwritten at the
+# start of every pipeline run by make_run_id() in functions_io.R.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Project metadata and paths (merged — YAML allows only one key per level)
+# All path values are relative to project root; resolve_paths() makes them absolute.
+# -----------------------------------------------------------------------------
+project:
+  name: "Bhutan Elephant Movement Ecology"
+  description: >
+    GPS telemetry analysis of Asian elephants (Elephas maximus) in
+    South-Central Bhutan. Covers data ingestion, QC, home-range estimation
+    (ctmm AKDE), behavioural state classification (momentuHMM, 3-state HMM),
+    habitat selection (iSSF via amt), connectivity modelling, and
+    human-elephant conflict risk assessment.
+  run_id: "run_YYYYMMDD_HHMMSS"
+  seed: 42
+
+  # --- Paths (short keys used by 04_workflows/ scripts) ---
+  root:               "."
+  collaring_data:     "02_data/raw_data/raw_movement_data/collaring_data/Elephant_MEDATA"
+  environmental_data: "02_data/raw_data/environmental_data"
+  conflict_data:      "02_data/raw_data/raw_movement_data/conflict"
+  processed_data:     "02_data/processed_data"
+  r_runs:             "04_outputs/r/runs"
+  figures:            "04_outputs/r/figures"
+  models:             "04_outputs/r/models"
+  reports:            "04_outputs/r/reports"
+  error_logs:         "04_outputs/r/error_logs"
+
+  # --- Full path keys (used by functions_io.R / load_config) ---
+  project_root:           "."
+  raw_data_dir:           "02_data/raw_data"
+  collaring_data_dir:     "02_data/raw_data/raw_movement_data/collaring_data/Elephant_MEDATA"
+  environmental_data_dir: "02_data/raw_data/environmental_data"
+  processed_data_dir:     "02_data/processed_data"
+  intermediate_data_dir:  "02_data/intermediate_data"
+  outputs_dir:            "04_outputs"
+  r_runs_dir:             "04_outputs/r/runs"
+  figures_dir:            "04_outputs/r/figures"
+  models_dir:             "04_outputs/r/models"
+  reports_dir:            "04_outputs/r/reports"
+  error_logs_dir:         "04_outputs/r/error_logs"
+  quarto_dir:             "05_reports_quarto"
+  workflows_dir:          "04_workflows"
+  governance_dir:         "00_governance"
+  collar_pattern:         "GMC_*.csv"
+
+  # --- Environmental rasters (flat in environmental_data_dir) ---
+  environmental_files:
+    dem:                   "DEM_SRTM_30m.tif"
+    aspect:                "Aspect_SRTM_30m.tif"
+    esa_worldcover:        "ESA_WorldCover_2021_10m.tif"
+    dynamic_world_label:   "DynamicWorld_LabelMode_2023_10m.tif"
+    dynamic_world_crops:   "DynamicWorld_CropsProb_2023_10m.tif"
+    modis_ndvi_evi:        "MODIS_MOD13Q1_NDVI_EVI_Mean_2020_2024_250m.tif"
+    chirps_rainfall:       "CHIRPS_DailyMeanRainfall_2020_2024_5566m.tif"
+    era5_tmean:            "ERA5Land_Tmean_2020_2024_11132m.tif"
+    jrc_water:             "JRC_GSW_Occurrence_30m.tif"
+    human_modification:    "GlobalHumanModification_1000m.tif"
+    worldpop:              "WorldPop_2020_100m.tif"
+    friction_surface:      "MAP_FrictionSurface_2019.tif"
+
+  # --- Vector files (also in environmental_data_dir) ---
+  vector_files:
+    rivers:                 "HydroSHEDS_FreeFlowingRivers.shp"
+    roads:                  "GRIP4_Roads_StudyArea.shp"
+    open_buildings_pattern: "OpenBuildings_tile_*.geojson"
+    study_area:             "study_area.shp"
+
+# -----------------------------------------------------------------------------
+# Coordinate reference systems
+# -----------------------------------------------------------------------------
+crs:
+  wgs84:                "EPSG:4326"   # Raw GPS output from collars
+  bhutan_national:      "EPSG:5266"  # Bhutan National Grid — all projected outputs
+  bhutan_national_grid: "EPSG:5266"  # Alias used by workflow scripts
+  utm_46n:              "EPSG:32646" # UTM Zone 46N — alternative metric CRS
+
+# -----------------------------------------------------------------------------
+# Timezone
+# -----------------------------------------------------------------------------
+timezone: "Asia/Thimphu"   # UTC+6, no daylight saving
+
+# -----------------------------------------------------------------------------
+# Study area bounding box (WGS84 decimal degrees)
+# Covers South-Central Bhutan; used for spatial subsetting and QC.
+# -----------------------------------------------------------------------------
+study_area:
+  xmin: 89.74599
+  xmax: 91.14926
+  ymin: 26.43761
+  ymax: 27.06734
+
+# -----------------------------------------------------------------------------
+# Data ingestion / parsing
+# -----------------------------------------------------------------------------
+data:
+  # strptime / lubridate parse_date_time format after stripping timestamp_suffix_to_strip
+  timestamp_format: "%Y/%m/%d %H:%M:%S"
+  # Strip this exact suffix from raw timestamp strings before parsing
+  # Raw example: "2026/04/01 13:42:37 UTC"
+  timestamp_suffix_to_strip: " UTC"
+
+  # ESA WorldCover 2021 integer pixel code → land-cover label mapping
+  # Used in figure legends, summary tables, and habitat selection models
+  esa_worldcover_classes:
+    10:  "Tree cover"
+    20:  "Shrubland"
+    30:  "Grassland"
+    40:  "Cropland"
+    50:  "Built-up"
+    60:  "Bare/sparse vegetation"
+    80:  "Permanent water bodies"
+    90:  "Herbaceous wetland"
+
+# -----------------------------------------------------------------------------
+# Analysis parameters
+# -----------------------------------------------------------------------------
+analysis:
+
+  # --- GPS data cleaning -------------------------------------------------------
+  # Maximum biologically plausible travel speed for Asian elephants
+  speed_threshold_kmh:     15.0
+  # Minimum step length to retain; filters collar-stationary noise
+  min_step_m:              10.0
+  # Maximum allowed temporal gap between consecutive fixes for the same individual
+  max_gap_hours:           48.0
+  # Horizontal dilution of precision ceiling for accepted fixes
+  hdop_threshold:          5.0
+  # Lat/lon values within ±invalid_coord_threshold of 0.0 are treated as invalid
+  invalid_coord_threshold: 0.001
+
+  # --- Hidden Markov Model (momentuHMM) ----------------------------------------
+  # Aliases: scripts use n_behavioral_states, state_names, min_fixes_for_hmm
+  hmm_n_states: 3
+  n_behavioral_states: 3
+  hmm_state_names:
+    - "Resting"
+    - "Foraging"
+    - "Traveling"
+  state_names:
+    - "Resting"
+    - "Foraging"
+    - "Traveling"
+  # Minimum number of valid fixes per individual to attempt HMM fitting
+  hmm_min_fixes: 100
+  min_fixes_for_hmm: 100
+  hmm_fit_steps_per_animal: 2000
+  hmm_fast_fallback_threshold_steps: 120000
+
+  # --- Home range (ctmm AKDE) --------------------------------------------------
+  # Isopleth percentiles to compute and report
+  hr_percentiles:
+    - 50
+    - 95
+  ctmm_max_fixes: 800
+
+  # --- Habitat / step-selection ------------------------------------------------
+  # Number of available (background) points per used point for RSF
+  rsf_n_available: 20
+  rsf_n_available_per_used: 20
+  # RSF buffer radius (meters) for generating available points
+  rsf_buffer_m: 2000
+  # Number of random alternative steps per observed step for iSSF (amt)
+  issf_n_random: 10
+  issf_n_random_steps: 10
+  # iSSF strata variable name
+  issf_strata: "elephant_id"
+  issf_max_observed_steps_per_animal: 4000
+
+  # --- Landscape context -------------------------------------------------------
+  # Buffer radii used when extracting mean raster values around GPS fixes
+  buffer_radii_m:
+    - 100
+    - 500
+    - 1000
+  connectivity_target_resolution_m: 1000
+
+  # --- Human-elephant conflict -------------------------------------------------
+  # Spatial radius (m) for matching GPS locations to conflict incidents
+  spatial_threshold_m: 100.0
+  # Temporal window (minutes) for matching
+  temporal_threshold_min: 15.0
+
+  # --- Statistics --------------------------------------------------------------
+  alpha:       0.05
+  cv_folds:    5
+  bootstrap_n: 1000
+  n_trees_rf:  500
+
+# -----------------------------------------------------------------------------
+# Output / figure formatting
+# All widths in inches; follows Nature / Science two-column layout guidelines.
+# -----------------------------------------------------------------------------
+output:
+  figure_dpi:          300
+  figure_format:       "png"
+  figure_width_1col:    3.27   # Single-column width (inches)
+  figure_width_1p5col:  4.92   # 1.5-column width  (inches)
+  figure_width_1_5col:  4.92   # Alias used by workflow scripts
+  figure_width_2col:    6.69   # Full-page width    (inches)
+  font_size_base:      7      # Body text / axis labels (pt) — Nature minimum
+  font_size_title:     9      # Panel / figure titles (pt)
+  color_palette: "okabe_ito"
+
+  # Basemap tiles (used by load_basemap_tiles() in functions_spatial.R)
+  # Free services requiring no API token:
+  #   esri / world_imagery      (satellite)
+  #   esri / natgeo_world_map   (terrain)
+  #   carto / light             (minimalist)
+  #   osm / topographic         (OpenStreetMap)
+  basemap_service: "esri"
+  basemap_type:    "world_imagery"
+
+  # Okabe-Ito colorblind-safe palette (8 colours)
+  # Reference: Okabe & Ito (2008) doi:10.1038/nmeth.1618
+  okabe_ito:
+    orange:         "#E69F00"
+    sky_blue:       "#56B4E9"
+    bluish_green:   "#009E73"
+    yellow:         "#F0E442"
+    blue:           "#0072B2"
+    vermillion:     "#D55E00"
+    reddish_purple: "#CC79A7"
+    black:          "#000000"
+
+# -----------------------------------------------------------------------------
+# Required R packages and minimum acceptable versions.
+# Checked at pipeline start by 00_governance/packages.R.
+# -----------------------------------------------------------------------------
+packages:
+  yaml:         "2.3.7"
+  sf:           "1.0.14"
+  terra:        "1.7.46"
+  dplyr:        "1.1.4"
+  tidyr:        "1.3.0"
+  lubridate:    "1.9.3"
+  ggplot2:      "3.4.4"
+  patchwork:    "1.1.3"
+  tmap:         "3.3.4"
+  ctmm:         "1.2.0"
+  amt:          "0.2.1"
+  momentuHMM:   "1.5.5"
+  adehabitatHR: "0.4.21"
+  adehabitatLT: "0.3.27"
+  move2:        "0.2.7"
+  survival:     "3.5.7"
+  broom:        "1.0.5"
+  glmmTMB:      "1.1.8"
+  gdistance:    "1.6.4"
+  raster:       "3.6.26"
+  spatstat:     "3.0.6"
+  dtw:          "1.23.1"
+  arrow:        "14.0.0"
+  jsonlite:     "1.8.8"
+  digest:       "0.6.33"
+  data.table:   "1.14.10"
+  readr:        "2.1.4"
+  stringr:      "1.5.1"
+  forcats:      "1.0.0"
+  scales:       "1.3.0"
+  viridis:      "0.6.4"
+  cowplot:      "1.1.2"
+  ggforce:      "0.4.1"
+  lme4:         "1.1.35"
+  MuMIn:        "1.47.5"
+  MASS:         "7.3.60"
+  mgcv:         "1.9.0"
+  basemaps:     "0.0.8"

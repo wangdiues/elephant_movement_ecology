@@ -1,0 +1,197 @@
+{
+  "project": "Elephant Movement Ecology - Bhutan",
+  "generated": "2026-04-21T20:42:29.319382",
+  "data_summary": {
+    "gps": {
+      "total_fixes": 39578,
+      "n_elephants": 4,
+      "elephants": [
+        "GMC_01",
+        "GMC_02",
+        "GMC_03",
+        "GMC_04"
+      ],
+      "date_range": {
+        "start": "2024-10-03 13:47:20+06:00",
+        "end": "2026-04-01 23:10:15+06:00"
+      },
+      "fixes_per_elephant": {
+        "GMC_01": 14948,
+        "GMC_02": 10436,
+        "GMC_03": 2232,
+        "GMC_04": 11962
+      }
+    },
+    "environmental": {
+      "n_variables": 37,
+      "variables": [
+        "collar_temperature",
+        "elevation",
+        "slope",
+        "aspect",
+        "lulc_class_code",
+        "lulc_class",
+        "crop_probability",
+        "ndvi",
+        "evi",
+        "ndvi_50m_mean",
+        "ndvi_50m_std",
+        "ndvi_100m_mean",
+        "ndvi_100m_std",
+        "ndvi_500m_mean",
+        "ndvi_500m_std",
+        "ndvi_1000m_mean",
+        "ndvi_1000m_std",
+        "rainfall",
+        "water_occurrence",
+        "dist_water",
+        "dist_road",
+        "dist_settlement",
+        "human_footprint",
+        "population_density",
+        "friction",
+        "ndvi_lag3d",
+        "ndvi_lag7d",
+        "ndvi_lag14d",
+        "ndvi_lag30d",
+        "rainfall_lag3d",
+        "rainfall_lag7d",
+        "rainfall_lag14d",
+        "rainfall_lag30d",
+        "temperature_lag3d",
+        "temperature_lag7d",
+        "temperature_lag14d",
+        "temperature_lag30d"
+      ]
+    },
+    "conflict": {
+      "n_incidents": 151,
+      "date_range": {
+        "start": "1/1/2026 10:40",
+        "end": "9/8/2025 18:11"
+      }
+    }
+  },
+  "analysis_results": {
+    "movement": {
+      "mean_step_length": 234.53938613730622,
+      "max_step_length": 19531.32544363019,
+      "mean_speed_kmh": 0.3722522613573197
+    },
+    "behavioral_states": {
+      "Traveling": 0.4803093877963703,
+      "Foraging": 0.2773115615995147,
+      "Resting": 0.24237905060411505
+    },
+    "home_range": {
+      "mean_mcp_95": 36314.27,
+      "mean_kde_95": 36314.27,
+      "mean_akde_95": 757.895,
+      "by_elephant": {
+        "GMC_01": {
+          "KDE_50_km2": 13890.35,
+          "kde_95": 76095.04,
+          "MCP_50_km2": 13890.35,
+          "mcp_95": 76095.04,
+          "AKDE_50_km2": 439.46,
+          "akde_95": 2035.67
+        },
+        "GMC_02": {
+          "KDE_50_km2": 4279.18,
+          "kde_95": 29822.17,
+          "MCP_50_km2": 4279.18,
+          "mcp_95": 29822.17,
+          "AKDE_50_km2": 59.39,
+          "akde_95": 362.33
+        },
+        "GMC_03": {
+          "KDE_50_km2": 1455.88,
+          "kde_95": 9283.56,
+          "MCP_50_km2": 1455.88,
+          "mcp_95": 9283.56,
+          "AKDE_50_km2": 43.59,
+          "akde_95": 170.13
+        },
+        "GMC_04": {
+          "KDE_50_km2": 4663.86,
+          "kde_95": 30056.31,
+          "MCP_50_km2": 4663.86,
+          "mcp_95": 30056.31,
+          "AKDE_50_km2": 84.65,
+          "akde_95": 463.45
+        }
+      }
+    },
+    "social_network": {
+      "n_pairs": 6,
+      "mean_sri": 3.0973177228520105e-05,
+      "associations": [
+        {
+          "individual_1": "GMC_01",
+          "individual_2": "GMC_02",
+          "together": 0,
+          "apart": 25384,
+          "sri": 0.0
+        },
+        {
+          "individual_1": "GMC_01",
+          "individual_2": "GMC_03",
+          "together": 0,
+          "apart": 17180,
+          "sri": 0.0
+        },
+        {
+          "individual_1": "GMC_01",
+          "individual_2": "GMC_04",
+          "together": 5,
+          "apart": 26900,
+          "sri": 0.00018583906337112061
+        },
+        {
+          "individual_1": "GMC_02",
+          "individual_2": "GMC_03",
+          "together": 0,
+          "apart": 12668,
+          "sri": 0.0
+        },
+        {
+          "individual_1": "GMC_02",
+          "individual_2": "GMC_04",
+          "together": 0,
+          "apart": 22398,
+          "sri": 0.0
+        },
+        {
+          "individual_1": "GMC_03",
+          "individual_2": "GMC_04",
+          "together": 0,
+          "apart": 14194,
+          "sri": 0.0
+        }
+      ]
+    },
+    "conflict_prediction": {
+      "mean_probability": 0.5000754298941084,
+      "high_risk_points": 39578
+    }
+  },
+  "conservation_impact": {
+    "corridors_identified": 2,
+    "pinch_points": 2,
+    "conflict_hotspots": "See script 21",
+    "habitat_preferences": "See scripts 05, 10, 17",
+    "movement_patterns": "See scripts 03, 16, 22",
+    "policy_recommendations": [
+      "Protect identified corridors between core habitats",
+      "Focus conflict mitigation in identified hotspots",
+      "Maintain habitat connectivity for seasonal movements",
+      "Monitor high-use areas for habitat degradation"
+    ]
+  },
+  "file_inventory": {
+    "figures": 55,
+    "models": 49,
+    "reports": 22,
+    "processed_data": 10
+  }
+}

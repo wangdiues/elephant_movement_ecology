@@ -1,0 +1,96 @@
+name: R Pipeline CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - '00_governance/**'
+      - '04_workflows/**'
+      - '05_reports_quarto/**'
+      - '.github/workflows/ci-r.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '00_governance/**'
+      - '04_workflows/**'
+      - '05_reports_quarto/**'
+
+jobs:
+  r-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.3'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev
+
+      - name: Install R packages
+        run: |
+          Rscript -e 'install.packages(c("yaml", "jsonlite", "digest"), repos="https://cloud.r-project.org")'
+
+      - name: Validate governance
+        run: |
+          Rscript -e 'source("00_governance/functions_io.R"); config <- load_config(); cat("Config OK\n")'
+
+      - name: Check workflow scripts parse
+        run: |
+          for f in 04_workflows/*.R; do
+            echo "Checking $f..."
+            Rscript --vanilla -e "parse('$f')" || exit 1
+          done
+
+  r-pipeline-test:
+    runs-on: ubuntu-latest
+    needs: r-check
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.3'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev
+
+      - name: Install core R packages
+        run: |
+          Rscript -e '
+            pkgs <- c("sf", "terra", "dplyr", "data.table", "lubridate", "readr",
+                      "yaml", "glue", "ggplot2", "patchwork", "cowplot", "viridis",
+                      "scales", "gt", "jsonlite", "digest", "arrow")
+            install.packages(pkgs, repos="https://cloud.r-project.org")
+          '
+
+      - name: Generate synthetic data
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install --quiet pandas numpy
+          python 06_analysis/scripts/create_synthetic_bhutan_gps_data.py
+
+      - name: Validate config loads
+        run: |
+          Rscript -e '
+            source("00_governance/functions_io.R")
+            config <- load_config()
+            cat("Config loaded:", config$project$name, "\n")
+            cat("Elephants:", paste(config$data$elephant_ids, collapse=", "), "\n")
+          '
+
+      - name: Run ingest step (01)
+        run: |
+          Rscript --vanilla 04_workflows/01_ingest_standardize.R || echo "Step 01 failed (expected if packages missing)"

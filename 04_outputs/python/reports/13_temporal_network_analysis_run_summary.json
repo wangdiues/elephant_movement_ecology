@@ -1,0 +1,13 @@
+{
+  "script_id": "13_temporal_network_analysis",
+  "start_time": "2026-04-21 20:30:21.486607+06:00",
+  "end_time": "2026-04-21 20:31:03.393401+06:00",
+  "duration_seconds": 41.906794,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "temporal_network_analysis"
+  },
+  "errors": []
+}

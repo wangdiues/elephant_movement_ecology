@@ -1,0 +1,89 @@
+{
+  "script_id": "06_social_network_analysis",
+  "start_time": "2026-04-21 20:21:49.010888+06:00",
+  "end_time": "2026-04-21 20:22:31.021481+06:00",
+  "duration_seconds": 42.010593,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary": {
+      "n_individuals": 4,
+      "n_co_locations": 5,
+      "n_associations": 6,
+      "global_metrics": {
+        "n_nodes": 4,
+        "n_edges": 6,
+        "density": 1.0,
+        "transitivity": 1.0,
+        "avg_clustering": 0.0,
+        "avg_degree": 3.0,
+        "n_components": 1,
+        "largest_component_size": 4
+      },
+      "node_metrics": [
+        {
+          "id": "GMC_03",
+          "degree": 3,
+          "strength": 0.0,
+          "betweenness": 0.0,
+          "closeness": 1.0,
+          "eigenvector": 0.5
+        },
+        {
+          "id": "GMC_01",
+          "degree": 3,
+          "strength": 0.00018583906337112061,
+          "betweenness": 0.0,
+          "closeness": 1.0,
+          "eigenvector": 0.5
+        },
+        {
+          "id": "GMC_04",
+          "degree": 3,
+          "strength": 0.00018583906337112061,
+          "betweenness": 0.0,
+          "closeness": 1.0,
+          "eigenvector": 0.5
+        },
+        {
+          "id": "GMC_02",
+          "degree": 3,
+          "strength": 0.0,
+          "betweenness": 0.0,
+          "closeness": 1.0,
+          "eigenvector": 0.5
+        }
+      ],
+      "n_communities": 1,
+      "communities": {
+        "GMC_04": 0,
+        "GMC_01": 0,
+        "GMC_03": 0,
+        "GMC_02": 0
+      },
+      "synchrony": [
+        {
+          "individual_1": "GMC_01",
+          "individual_2": "GMC_02",
+          "speed_correlation": -0.5294468397342424,
+          "n_overlapping_points": 10
+        },
+        {
+          "individual_1": "GMC_01",
+          "individual_2": "GMC_04",
+          "speed_correlation": 0.1644292795229818,
+          "n_overlapping_points": 26
+        },
+        {
+          "individual_1": "GMC_02",
+          "individual_2": "GMC_04",
+          "speed_correlation": 0.3209318851567087,
+          "n_overlapping_points": 14
+        }
+      ]
+    },
+    "network_created": true
+  },
+  "errors": []
+}

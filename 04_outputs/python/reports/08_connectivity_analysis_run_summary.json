@@ -1,0 +1,162 @@
+{
+  "script_id": "08_connectivity_analysis",
+  "start_time": "2026-04-21 20:22:56.527407+06:00",
+  "end_time": "2026-04-21 20:23:01.808078+06:00",
+  "duration_seconds": 5.280671,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary": {
+      "resistance_meta": {
+        "n_rows": 41,
+        "n_cols": 90,
+        "cell_size": 0.01568044983850171,
+        "bbox": {
+          "xmin": 89.74599,
+          "xmax": 91.14926,
+          "ymin": 26.43761,
+          "ymax": 27.06734
+        },
+        "min_resistance": 2.1537416863362626,
+        "max_resistance": 8.655899980507897,
+        "mean_resistance": 5.515722555595788
+      },
+      "n_core_areas": 4,
+      "core_areas": [
+        [
+          "17",
+          "61"
+        ],
+        [
+          "17",
+          "32"
+        ],
+        [
+          "28",
+          "31"
+        ],
+        [
+          "29",
+          "65"
+        ]
+      ],
+      "n_corridors": 2,
+      "corridors": [
+        {
+          "id": 4,
+          "size_cells": 108,
+          "center_row": 22,
+          "center_col": 32,
+          "mean_current": 0.600455135555219,
+          "max_current": 0.9311400327179254
+        },
+        {
+          "id": 5,
+          "size_cells": 78,
+          "center_row": 21,
+          "center_col": 61,
+          "mean_current": 0.594691314724601,
+          "max_current": 1.0
+        }
+      ],
+      "n_pinch_points": 2,
+      "pinch_points": [
+        {
+          "corridor_id": 4,
+          "row": 22,
+          "col": 32,
+          "current_density": 0.7157181510616955
+        },
+        {
+          "corridor_id": 5,
+          "row": 21,
+          "col": 61,
+          "current_density": 0.5209696197406622
+        }
+      ],
+      "n_least_cost_paths": 6,
+      "lcp_results": [
+        {
+          "start": [
+            "17",
+            "61"
+          ],
+          "end": [
+            "17",
+            "32"
+          ],
+          "cost": 131.05114888576784,
+          "path_length": 30
+        },
+        {
+          "start": [
+            "17",
+            "61"
+          ],
+          "end": [
+            "28",
+            "31"
+          ],
+          "cost": 169.28159717770504,
+          "path_length": 42
+        },
+        {
+          "start": [
+            "17",
+            "61"
+          ],
+          "end": [
+            "29",
+            "65"
+          ],
+          "cost": 53.755917548666844,
+          "path_length": 17
+        },
+        {
+          "start": [
+            "17",
+            "32"
+          ],
+          "end": [
+            "28",
+            "31"
+          ],
+          "cost": 40.22162132741315,
+          "path_length": 13
+        },
+        {
+          "start": [
+            "17",
+            "32"
+          ],
+          "end": [
+            "29",
+            "65"
+          ],
+          "cost": 184.71854968545492,
+          "path_length": 46
+        },
+        {
+          "start": [
+            "28",
+            "31"
+          ],
+          "end": [
+            "29",
+            "65"
+          ],
+          "cost": 163.45921935200857,
+          "path_length": 36
+        }
+      ],
+      "current_density_stats": {
+        "min": 0.017164048780281344,
+        "max": 1.0,
+        "mean": 0.20297876564811687
+      }
+    },
+    "connectivity_analyzed": true
+  },
+  "errors": []
+}

@@ -1,0 +1,171 @@
+{
+  "pipeline": "Python",
+  "python": "C:\\Users\\DELL\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "project_root": "E:\\elephant_movement_ecology",
+  "steps_requested": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+  ],
+  "steps": [
+    {
+      "step_id": "01",
+      "script": "06_analysis\\01_clean_gps_data.py",
+      "returncode": 0,
+      "duration_seconds": 11.262
+    },
+    {
+      "step_id": "02",
+      "script": "06_analysis\\02_extract_environmental_data.py",
+      "returncode": 0,
+      "duration_seconds": 292.537
+    },
+    {
+      "step_id": "03",
+      "script": "06_analysis\\03_movement_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 18.333
+    },
+    {
+      "step_id": "04",
+      "script": "06_analysis\\04_home_range_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 36.028
+    },
+    {
+      "step_id": "05",
+      "script": "06_analysis\\05_habitat_selection.py",
+      "returncode": 0,
+      "duration_seconds": 7.993
+    },
+    {
+      "step_id": "06",
+      "script": "06_analysis\\06_social_network_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 44.887
+    },
+    {
+      "step_id": "07",
+      "script": "06_analysis\\07_conflict_prediction.py",
+      "returncode": 0,
+      "duration_seconds": 23.836
+    },
+    {
+      "step_id": "08",
+      "script": "06_analysis\\08_connectivity_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 6.995
+    },
+    {
+      "step_id": "09",
+      "script": "06_analysis\\09_visualization.py",
+      "returncode": 0,
+      "duration_seconds": 77.307
+    },
+    {
+      "step_id": "10",
+      "script": "06_analysis\\10_advanced_habitat_selection.py",
+      "returncode": 0,
+      "duration_seconds": 14.972
+    },
+    {
+      "step_id": "11",
+      "script": "06_analysis\\11_advanced_conflict_modeling.py",
+      "returncode": 0,
+      "duration_seconds": 10.043
+    },
+    {
+      "step_id": "12",
+      "script": "06_analysis\\12_movement_synchrony.py",
+      "returncode": 0,
+      "duration_seconds": 334.213
+    },
+    {
+      "step_id": "13",
+      "script": "06_analysis\\13_temporal_network_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 45.029
+    },
+    {
+      "step_id": "14",
+      "script": "06_analysis\\14_climate_adaptation.py",
+      "returncode": 0,
+      "duration_seconds": 3.363
+    },
+    {
+      "step_id": "15",
+      "script": "06_analysis\\15_early_warning_system.py",
+      "returncode": 0,
+      "duration_seconds": 37.041
+    },
+    {
+      "step_id": "16",
+      "script": "06_analysis\\16_first_passage_time.py",
+      "returncode": 0,
+      "duration_seconds": 60.122
+    },
+    {
+      "step_id": "17",
+      "script": "06_analysis\\17_integrated_step_selection.py",
+      "returncode": 0,
+      "duration_seconds": 483.947
+    },
+    {
+      "step_id": "18",
+      "script": "06_analysis\\18_phenology_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 11.992
+    },
+    {
+      "step_id": "19",
+      "script": "06_analysis\\19_anomaly_detection.py",
+      "returncode": 0,
+      "duration_seconds": 8.141
+    },
+    {
+      "step_id": "20",
+      "script": "06_analysis\\20_landscape_change_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 49.413
+    },
+    {
+      "step_id": "21",
+      "script": "06_analysis\\21_conflict_hotspot_analysis.py",
+      "returncode": 0,
+      "duration_seconds": 17.901
+    },
+    {
+      "step_id": "22",
+      "script": "06_analysis\\22_home_range_dynamics.py",
+      "returncode": 0,
+      "duration_seconds": 11.612
+    },
+    {
+      "step_id": "23",
+      "script": "06_analysis\\23_comprehensive_summary.py",
+      "returncode": 0,
+      "duration_seconds": 9.876
+    }
+  ],
+  "status": "success"
+}

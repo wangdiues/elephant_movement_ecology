@@ -1,0 +1,83 @@
+{
+  "script_id": "05_habitat_selection",
+  "start_time": "2026-04-21 20:21:42.288570+06:00",
+  "end_time": "2026-04-21 20:21:45.982190+06:00",
+  "duration_seconds": 3.69362,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "summary": {
+      "n_used_points": 39578,
+      "n_available_points": 791560,
+      "environmental_variables": [
+        "ndvi",
+        "elevation",
+        "slope",
+        "dist_water",
+        "dist_road",
+        "dist_settlement",
+        "lulc_class_code"
+      ],
+      "rsf_coefficients": {
+        "ndvi": 0.00038634960321649745,
+        "elevation": -0.00034241180001724607,
+        "slope": -0.0005030750429832103,
+        "dist_water": -0.0004461691364354663,
+        "dist_road": 0.0007372593619834547,
+        "dist_settlement": -0.0004689562757789384,
+        "lulc_class_code": -0.0001513594790158503
+      },
+      "multi_scale_results": {
+        "50m": {
+          "ndvi_50m_mean": -0.0014650484056580118
+        },
+        "100m": {
+          "ndvi_100m_mean": 0.00026347953283259467
+        },
+        "500m": {
+          "ndvi_500m_mean": -0.0005805948045256024
+        },
+        "1000m": {
+          "ndvi_1000m_mean": 0.0011657642652651418
+        }
+      },
+      "johnsons_orders": {
+        "1st_order": {
+          "description": "Geographic range selection",
+          "status": "Not implemented"
+        },
+        "2nd_order": {
+          "description": "Home range placement",
+          "status": "Not implemented"
+        },
+        "3rd_order": {
+          "description": "Habitat use within home range",
+          "results": {
+            "coefficients": {
+              "ndvi": 0.00038634960321649745,
+              "elevation": -0.00034241180001724607,
+              "slope": -0.0005030750429832103,
+              "dist_water": -0.0004461691364354663,
+              "dist_road": 0.0007372593619834547,
+              "dist_settlement": -0.0004689562757789384,
+              "lulc_class_code": -0.0001513594790158503
+            },
+            "classes": [
+              0,
+              1
+            ],
+            "n_iterations": "7"
+          },
+          "status": "Completed"
+        },
+        "4th_order": {
+          "description": "Resource acquisition",
+          "status": "Not implemented"
+        }
+      }
+    },
+    "rsf_fitted": true
+  },
+  "errors": []
+}

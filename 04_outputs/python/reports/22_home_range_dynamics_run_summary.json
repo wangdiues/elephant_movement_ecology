@@ -1,0 +1,13 @@
+{
+  "script_id": "22_home_range_dynamics",
+  "start_time": "2026-04-21 20:42:17.661320+06:00",
+  "end_time": "2026-04-21 20:42:26.868808+06:00",
+  "duration_seconds": 9.207488,
+  "status": "success",
+  "seed": 42,
+  "timezone": "Asia/Thimphu",
+  "results": {
+    "analysis_type": "home_range_dynamics"
+  },
+  "errors": []
+}
